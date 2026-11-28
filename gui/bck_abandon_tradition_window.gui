@@ -1,0 +1,125 @@
+window = {
+    name = "bck_abandon_tradition_window"
+    layer = top
+
+    using = Window_Size_MainTab
+    using = Window_Background_Sidebar
+
+    movable = yes
+
+    visible = "[And(GetPlayer.IsValid, GetPlayer.MakeScope.Var('bck_abandon_tradition_window_open').IsSet)]"
+
+    vbox = {
+        using = Window_Margins
+        spacing = 10
+
+        # Top Header + Close Button
+        header_pattern = {
+            layoutpolicy_horizontal = expanding
+
+            blockoverride "header_text"
+            {
+                text = "bck_abandon_tradition"
+            }
+
+            blockoverride "button_close"
+            {
+                onclick = "[GetScriptedGui('bck_close_abandon_tradition_window').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+            }
+        }
+
+        # Description
+        text_multi = {
+            layoutpolicy_horizontal = expanding
+            autoresize = yes
+            max_width = 540
+            margin = { 15 5 }
+            text = "bck_abandon_tradition_desc"
+            default_format = "#low"
+        }
+
+        # Scrollable 2-Column Grid of Current Traditions
+        hbox = {
+            layoutpolicy_horizontal = expanding
+            layoutpolicy_vertical = expanding
+            margin = { 10 5 }
+
+            scrollbox = {
+                name = "bck_traditions_holder"
+                layoutpolicy_horizontal = expanding
+                layoutpolicy_vertical = expanding
+                scrollbarpolicy_horizontal = always_off
+
+                blockoverride "scrollbox_content"
+                {
+                    dynamicgridbox = {
+                        datamodel = "[GetPlayer.MakeScope.GetList('bck_removable_tradition_list')]"
+                        flipdirection = yes
+                        datamodel_wrap = 2
+
+                        item = {
+                            widget = {
+                                name = "bck_tradition_item"
+                                datacontext = "[Scope.CultureTradition]"
+                                size = { 227 124 }
+
+                                tooltipwidget = {
+                                    using = culture_tradition_tooltip
+                                }
+
+                                button_standard_clean = {
+                                    size = { 207 104 }
+                                    parentanchor = top|hcenter
+
+                                    down = "[ObjectsEqual(GetPlayer.MakeScope.Var('bck_selected_abandon_tradition').CultureTradition, CultureTradition.Self)]"
+
+                                    onclick = "[GetScriptedGui('bck_highlight_abandon_tradition').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('selected_tradition', CultureTradition.MakeScope).End)]"
+
+                                    widget_tradition_icon = {
+                                        size = { 207 104 }
+                                        alwaystransparent = yes
+                                    }
+
+                                    selection_glow = {
+                                        visible = "[ObjectsEqual(GetPlayer.MakeScope.Var('bck_selected_abandon_tradition').CultureTradition, CultureTradition.Self)]"
+                                    }
+                                }
+
+                                text_label_center = {
+                                    name = "tradition_name"
+                                    parentanchor = bottom|hcenter
+                                    maximumsize = { 207 36 }
+                                    text = "[CultureTradition.GetNameNoTooltip]"
+                                    using = Font_Size_Medium
+                                    multiline = yes
+                                    align = center
+                                    elide = right
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        # Bottom Action Buttons (Cancel & Confirm)
+        hbox = {
+            margin = { 15 12 }
+            spacing = 20
+
+            button_standard = {
+                size = { 240 42 }
+                text = "bck_abandon_tradition_cancel_btn"
+                onclick = "[GetScriptedGui('bck_close_abandon_tradition_window').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+            }
+
+            button_primary = {
+                size = { 240 42 }
+                text = "bck_abandon_tradition_confirm_btn"
+                enabled = "[And(GetPlayer.MakeScope.Var('bck_selected_abandon_tradition').IsSet, GetScriptedGui('bck_select_abandon_tradition').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+                tooltip = "[GetScriptedGui('bck_select_abandon_tradition').BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                onclick = "[GetScriptedGui('bck_select_abandon_tradition').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+            }
+        }
+    }
+}

@@ -1,0 +1,41 @@
+﻿bck_carve_identity_no_free_tradition_slot_tt = {
+	global = bck_carve_identity_no_free_tradition_slot_tt
+	global_not = bck_carve_identity_no_free_tradition_slot_tt
+	first = bck_carve_identity_no_free_tradition_slot_tt
+	first_not = bck_carve_identity_no_free_tradition_slot_tt
+}
+
+bck_carve_identity_once_per_ruler_tt = {
+	global = bck_carve_identity_once_per_ruler_tt
+	global_not = bck_carve_identity_once_per_ruler_tt
+	first = bck_carve_identity_once_per_ruler_tt
+	first_not = bck_carve_identity_once_per_ruler_tt
+}
+
+bck_carve_identity_founded_tt = {
+	global = bck_carve_identity_founded_tt
+	global_not = bck_carve_identity_founded_tt
+	first = bck_carve_identity_founded_tt
+	first_not = bck_carve_identity_founded_tt
+}
+
+bck_carve_identity_roaming_five_years_tt = {
+	global = bck_carve_identity_roaming_five_years_tt
+	global_not = bck_carve_identity_roaming_five_years_tt
+	first = bck_carve_identity_roaming_five_years_tt
+	first_not = bck_carve_identity_roaming_five_years_tt
+}
+
+bck_abandon_tradition_at_least_two_tt = {
+	global = bck_abandon_tradition_at_least_two_tt
+	global_not = bck_abandon_tradition_at_least_two_tt
+	first = bck_abandon_tradition_at_least_two_tt
+	first_not = bck_abandon_tradition_at_least_two_tt
+}
+
+bck_abandon_tradition_is_roaming_culture_tt = {
+	global = bck_abandon_tradition_is_roaming_culture_tt
+	global_not = bck_abandon_tradition_is_roaming_culture_tt
+	first = bck_abandon_tradition_is_roaming_culture_tt
+	first_not = bck_abandon_tradition_is_roaming_culture_tt
+}

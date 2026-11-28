@@ -1,0 +1,27 @@
+﻿l_english:
+ # Guide Culture
+ bck_guide_culture_decision:0 "Guide Culture"
+ bck_guide_culture_decision_desc:0 "A life on the move is constantly reshaped by the lands you cross and the people who gather under your banner. As their leader, you decide whether to break away and form a culture of your own, learn from foreign peoples, or leave old traditions behind."
+ bck_guide_culture_decision_tooltip:0 "Access cultural options for your followers: found a new culture, conduct cultural exchange, develop a tradition, or abandon an existing one."
+ bck_guide_culture_decision_confirm:0 "Shape our culture"
+
+ # Decision Interface
+ BCK_SELECT_CULTURAL_OPTION_ACTION_BUTTON:0 "Select Cultural Option"
+
+ # Carve Our Own Identity
+ bck_carve_identity:0 "Carve Our Own Identity"
+ bck_carve_identity_desc:0 "We have outgrown the homeland we left behind. Break away from old customs and forge a living roaming culture shaped by the open road and the followers who travel with us."
+ bck_carve_identity_tooltip:0 "Your followers break away from your parent culture to form a new roaming culture, gaining the [GetCultureTradition('bck_tradition_errant_ways').GetName] tradition."
+ bck_carve_identity_no_free_tradition_slot_tt:0 "Your [culture|E] must have at least one open [tradition|E] slot."
+ bck_carve_identity_once_per_ruler_tt:0 "You have not already carved out a new culture in your lifetime."
+ bck_carve_identity_founded_tt:0 "Your followers have not already carved out an active roaming culture."
+ bck_carve_identity_roaming_five_years_tt:0 "You have lived as an [adventurer|E] or [merchant|E] for at least 5 years."
+
+ # Abandon a Tradition
+ bck_abandon_tradition:0 "Abandon an Old Tradition"
+ bck_abandon_tradition_desc:0 "A life on the open road has little room for customs that no longer serve us. Leave behind a burdensome tradition of the past to make room for new ways."
+ bck_abandon_tradition_tooltip:0 "Your [culture|E] abandons one of its existing [traditions|E]."
+ bck_abandon_tradition_at_least_two_tt:0 "Your [culture|E] has at least two [tradition|E]."
+ bck_abandon_tradition_is_roaming_culture_tt:0 "Your [culture|E] is an active roaming culture."
+ bck_abandon_tradition_cancel_btn:0 "Cancel"
+ bck_abandon_tradition_confirm_btn:0 "Abandon Tradition"

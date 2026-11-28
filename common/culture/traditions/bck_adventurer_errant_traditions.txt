@@ -1,0 +1,33 @@
+﻿bck_tradition_errant_ways = {
+	category = societal
+
+	layers = {
+		0 = diplo
+		4 = boat.dds
+	}
+
+	can_pick = {
+		always = no
+	}
+
+	is_shown = {
+		always = no
+	}
+
+	parameters = {
+		bck_errants_way_active = yes
+	}
+
+	character_modifier = {
+		character_travel_speed = 5
+		character_travel_safety_mult = 0.1
+		monthly_lifestyle_xp_gain_mult = 0.05
+		domicile_build_speed = -0.15
+	}
+
+	cost = {
+		prestige = 0
+	}
+
+	ai_will_do = { value = 0 }
+}

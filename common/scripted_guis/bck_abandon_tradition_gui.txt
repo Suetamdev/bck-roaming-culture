@@ -1,0 +1,55 @@
+﻿# Highlight a tradition row when clicked (does not remove it yet)
+bck_highlight_abandon_tradition = {
+    scope = character
+
+    saved_scopes = {
+        selected_tradition
+    }
+
+    effect = {
+        set_variable = {
+            name = bck_selected_abandon_tradition
+            value = scope:selected_tradition
+        }
+    }
+}
+
+# Confirm button: removes the highlighted tradition, deducts prestige, and starts the 5-year cooldown
+bck_select_abandon_tradition = {
+    scope = character
+
+    is_valid = {
+        has_variable = bck_selected_abandon_tradition
+        prestige >= major_prestige_value
+        culture = {
+            any_culture_tradition = { count >= 2 }
+        }
+    }
+
+    effect = {
+        var:bck_selected_abandon_tradition = {
+            save_scope_as = tradition_to_remove
+        }
+        add_prestige = {
+            value = major_prestige_value
+            multiply = -1.0
+        }
+        culture = {
+            remove_culture_tradition = scope:tradition_to_remove
+        }
+        remove_variable = bck_selected_abandon_tradition
+        clear_variable_list = bck_removable_tradition_list
+        remove_variable = bck_abandon_tradition_window_open
+    }
+}
+
+# Cancel / Close button: clears selection and closes the window
+bck_close_abandon_tradition_window = {
+    scope = character
+
+    effect = {
+        remove_variable = bck_selected_abandon_tradition
+        clear_variable_list = bck_removable_tradition_list
+        remove_variable = bck_abandon_tradition_window_open
+    }
+}

@@ -1,0 +1,170 @@
+﻿bck_guide_culture_decision = {
+    ai_check_interval = 0
+
+    picture = {
+        reference = "gfx/interface/illustrations/decisions/decision_misc.dds"
+    }
+	
+    decision_group_type = realm
+    sort_order = 80
+
+    desc = bck_guide_culture_decision_desc
+    selection_tooltip = bck_guide_culture_decision_tooltip
+
+    is_shown = {
+        OR = {
+            has_government = landless_adventurer_government
+			has_government = merchant_government
+        }
+    }
+
+    is_valid = {
+        OR = {
+			has_government = merchant_government
+            has_government = landless_adventurer_government
+        }
+    }
+
+    widget = {
+        gui = "decision_view_widget_option_list_generic"
+        controller = decision_option_list_controller
+        decision_to_second_step_button = "BCK_SELECT_CULTURAL_OPTION_ACTION_BUTTON"
+        show_from_start = yes
+
+        # Carve Our Own Identity
+        item = {
+            value = bck_carve_identity
+            is_shown = {
+                NOT = { culture = { has_cultural_parameter = bck_errants_way_active } }
+            }
+            is_valid = {
+                prestige >= major_prestige_value
+                NOT = { culture = { has_cultural_parameter = bck_errants_way_active } }
+                custom_description = {
+                    text = bck_carve_identity_no_free_tradition_slot_tt
+                    culture = { free_tradition_slot > 0 }
+                }
+                custom_description = {
+                    text = bck_carve_identity_once_per_ruler_tt
+                    NOT = { has_character_flag = bck_created_camp_culture }
+                }
+                custom_description = {
+                    text = bck_carve_identity_founded_tt
+                    NOT = { culture = { has_cultural_parameter = bck_errants_way_active } }
+                }
+                custom_tooltip = {
+                    text = bck_carve_identity_roaming_five_years_tt
+                    OR = {
+                        NOT = { exists = var:gdp_recently_became_adventurer_cooldown }
+                        NOT = { exists = var:gdp_recently_became_merchant_cooldown }
+                    }
+                }
+            }
+            current_description = bck_carve_identity_desc
+            localization = bck_carve_identity
+            icon = "gfx/interface/icons/icon_culture.dds"
+            ai_chance = { value = 0 }
+        }
+
+        # Forget a Tradition
+        item = {
+            value = bck_abandon_tradition
+            is_shown = {
+                culture = { has_cultural_parameter = bck_errants_way_active }
+            }
+            is_valid = {
+                prestige >= major_prestige_value
+                custom_description = {
+                    text = bck_abandon_tradition_at_least_two_tt
+                    culture = { 
+                        any_culture_tradition = {
+						    count >= 2	
+					    }
+                    }
+                }
+                custom_description = {
+                    text = bck_abandon_tradition_is_roaming_culture_tt
+                    culture = { has_cultural_parameter = bck_errants_way_active }
+                }
+            }
+            current_description = bck_abandon_tradition_desc
+            localization = bck_abandon_tradition
+            icon = "gfx/interface/icons/icon_culture.dds"
+            ai_chance = { value = 0 }
+        }
+    }
+
+    effect = {
+        # Carve Our Own Identity
+        if = {
+            limit = { scope:bck_carve_identity = yes }
+            custom_tooltip = bck_carve_identity_tooltip
+
+            add_prestige = {
+				value = major_prestige_value
+				multiply = -1.0
+			}
+
+            hidden_effect = {
+                # Limits this ruler from creating another culture in their lifetime
+                add_character_flag = bck_created_camp_culture
+
+                culture = { save_scope_as = bck_carve_identity_origin_culture }
+
+                if = {
+                    limit = { exists = capital_county }
+                    capital_county.culture = { save_scope_as = bck_carve_identity_capital_culture }
+                }
+
+                create_divergent_culture = yes
+
+                if = {
+                    limit = {
+                        exists = capital_county
+                        exists = scope:bck_carve_identity_origin_culture
+                        NOT = { capital_county.culture = scope:bck_carve_identity_capital_culture }
+                    }
+                    capital_county = { set_county_culture = scope:bck_carve_identity_capital_culture }
+                }
+
+                culture = { 
+                    if = {
+                        limit = {
+                            NOT = { has_cultural_tradition = bck_tradition_errant_ways }
+                        }
+                        add_culture_tradition = bck_tradition_errant_ways
+                    }
+                 }
+            }
+        }
+
+        # Forget a Tradition
+        if = {
+            limit = { scope:bck_abandon_tradition = yes }
+            custom_tooltip = bck_abandon_tradition_tooltip
+
+            hidden_effect = {
+                clear_variable_list = bck_removable_tradition_list
+                culture = {
+                    every_tradition = {
+                        limit = {
+                            NOT = { this = culture_tradition:bck_tradition_errant_ways }
+                        }
+                        root = {
+                            add_to_variable_list = {
+                                name = bck_removable_tradition_list
+                                target = prev
+                            }
+                        }
+                    }
+                }
+                set_variable = {
+                    name = bck_abandon_tradition_window_open
+                    value = yes
+                }
+            }
+        }
+    }
+
+    ai_potential = { always = no }
+}
