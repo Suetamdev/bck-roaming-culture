@@ -77,7 +77,7 @@
                 custom_description = {
                     text = bck_abandon_tradition_at_least_two_tt
                     culture = { 
-                        any_culture_tradition = {
+                        any_tradition = {
 						    count >= 2	
 					    }
                     }
@@ -89,6 +89,115 @@
             }
             current_description = bck_abandon_tradition_desc
             localization = bck_abandon_tradition
+            icon = "gfx/interface/icons/icon_culture.dds"
+            ai_chance = { value = 0 }
+        }
+
+        # Adopt a Local Tradition
+        item = {
+            value = bck_adopt_tradition
+            is_shown = {
+                culture = { has_cultural_parameter = bck_errants_way_active }
+            }
+            is_valid = {
+                prestige >= major_prestige_value
+                custom_description = {
+                    text = bck_adopt_tradition_no_free_slot_tt
+                    culture = { free_tradition_slot > 0 }
+                }
+                custom_description = {
+                    text = bck_adopt_tradition_foreign_culture_tt
+                    exists = domicile
+                    exists = domicile.domicile_location
+                    NOT = { domicile.domicile_location.culture = culture }
+                }
+                custom_description = {
+                    text = bck_adopt_tradition_acceptance_tt
+                    exists = domicile
+                    exists = domicile.domicile_location
+                    culture = {
+                        cultural_acceptance = {
+                            target = root.domicile.domicile_location.culture
+                            value > 20
+                        }
+                    }
+                }
+                custom_description = {
+                    text = bck_adopt_tradition_has_available_tt
+                    exists = domicile
+                    exists = domicile.domicile_location
+                    domicile.domicile_location.culture = {
+                        any_tradition = {
+                            save_temporary_scope_as = local_tradition
+                            NOT = { this = culture_tradition:bck_tradition_errant_ways }
+                            NOT = {
+                                root.culture = {
+                                    any_tradition = {
+                                        this = scope:local_tradition
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            current_description = bck_adopt_tradition_desc
+            localization = bck_adopt_tradition
+            icon = "gfx/interface/icons/icon_culture.dds"
+            ai_chance = { value = 0 }
+        }
+
+        # Settle an Errant Enclave (Convert Local Non-Capital County)
+        item = {
+            value = bck_establish_enclave
+            is_shown = {
+                culture = { has_cultural_parameter = bck_errants_way_active }
+            }
+            is_valid = {
+                prestige >= major_prestige_value
+                custom_description = {
+                    text = bck_establish_enclave_max_one_county_tt
+                    culture = {
+                        NOT = {
+                            any_culture_county = { always = yes }
+                        }
+                    }
+                }
+                custom_description = {
+                    text = bck_establish_enclave_foreign_culture_tt
+                    exists = domicile
+                    exists = domicile.domicile_location
+                    NOT = { domicile.domicile_location.culture = culture }
+                }
+                custom_description = {
+                    text = bck_establish_enclave_not_capital_tt
+                    exists = domicile
+                    exists = domicile.domicile_location
+                    exists = domicile.domicile_location.county
+                    domicile.domicile_location.county = {
+                        OR = {
+                            holder.highest_held_title_tier <= tier_county
+                            AND = {
+                                NOT = { holder.capital_county ?= this }
+                                NOT = { holder.top_liege.capital_county ?= this }
+                            }
+                        }
+                    }
+                }
+                custom_description = {
+                    text = bck_establish_enclave_acceptance_tt
+                    exists = domicile
+                    exists = domicile.domicile_location
+                    culture = {
+                        cultural_acceptance = {
+                            target = root.domicile.domicile_location.culture
+                            value > 50
+                        }
+                    }
+                }
+            }
+            current_description = bck_establish_enclave_desc
+            localization = bck_establish_enclave
             icon = "gfx/interface/icons/icon_culture.dds"
             ai_chance = { value = 0 }
         }
@@ -144,6 +253,7 @@
             custom_tooltip = bck_abandon_tradition_tooltip
 
             hidden_effect = {
+                remove_variable = bck_selected_abandon_tradition
                 clear_variable_list = bck_removable_tradition_list
                 culture = {
                     every_tradition = {
@@ -161,6 +271,73 @@
                 set_variable = {
                     name = bck_abandon_tradition_window_open
                     value = yes
+                }
+            }
+        }
+
+        # Adopt a Local Tradition
+        if = {
+            limit = { scope:bck_adopt_tradition = yes }
+            custom_tooltip = bck_adopt_tradition_tooltip
+
+            hidden_effect = {
+                remove_variable = bck_abandon_tradition_window_open
+                remove_variable = bck_selected_adopt_tradition
+                clear_variable_list = bck_adoptable_tradition_list
+                domicile.domicile_location.culture = {
+                    every_tradition = {
+                        limit = {
+                            save_temporary_scope_as = candidate_tradition
+                            NOT = { this = culture_tradition:bck_tradition_errant_ways }
+                            NOT = {
+                                root.culture = {
+                                    any_tradition = {
+                                        this = scope:candidate_tradition
+                                    }
+                                }
+                            }
+                        }
+                        root = {
+                            add_to_variable_list = {
+                                name = bck_adoptable_tradition_list
+                                target = prev
+                            }
+                        }
+                    }
+                }
+                set_variable = {
+                    name = bck_adopt_tradition_window_open
+                    value = yes
+                }
+            }
+        }
+
+        # Settle an Errant Enclave
+        if = {
+            limit = { scope:bck_establish_enclave = yes }
+            custom_tooltip = bck_establish_enclave_tooltip
+
+            add_prestige = {
+                value = major_prestige_value
+                multiply = -1.0
+            }
+
+            hidden_effect = {
+                if = {
+                    limit = {
+                        exists = domicile
+                        exists = domicile.domicile_location
+                        exists = domicile.domicile_location.county
+                    }
+                    domicile.domicile_location.county = {
+                        set_county_culture = root.culture
+                        holder ?= {
+                            set_culture = root.culture
+                            every_child = {
+                                set_culture = root.culture
+                            }
+                        }
+                    }
                 }
             }
         }

@@ -1,0 +1,27 @@
+﻿bck_keeper_ld_sum = {
+    value = learning
+    add = diplomacy
+}
+
+bck_keeper_of_ways_yearly_acceptance_value = {
+    value = 1.0
+    if = {
+        limit = { exists = scope:bck_keeper }
+        if = {
+            limit = { scope:bck_keeper.bck_keeper_ld_sum >= 35 }
+            add = 5.0
+        }
+        else_if = {
+            limit = { scope:bck_keeper.bck_keeper_ld_sum >= 25 }
+            add = 4.0
+        }
+        else_if = {
+            limit = { scope:bck_keeper.bck_keeper_ld_sum >= 20 }
+            add = 3.0
+        }
+        else_if = {
+            limit = { scope:bck_keeper.bck_keeper_ld_sum >= 15 }
+            add = 2.0
+        }
+    }
+}

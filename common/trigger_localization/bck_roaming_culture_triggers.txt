@@ -39,3 +39,59 @@ bck_abandon_tradition_is_roaming_culture_tt = {
 	first = bck_abandon_tradition_is_roaming_culture_tt
 	first_not = bck_abandon_tradition_is_roaming_culture_tt
 }
+
+bck_adopt_tradition_no_free_slot_tt = {
+	global = bck_adopt_tradition_no_free_slot_tt
+	global_not = bck_adopt_tradition_no_free_slot_tt
+	first = bck_adopt_tradition_no_free_slot_tt
+	first_not = bck_adopt_tradition_no_free_slot_tt
+}
+
+bck_adopt_tradition_foreign_culture_tt = {
+	global = bck_adopt_tradition_foreign_culture_tt
+	global_not = bck_adopt_tradition_foreign_culture_tt
+	first = bck_adopt_tradition_foreign_culture_tt
+	first_not = bck_adopt_tradition_foreign_culture_tt
+}
+
+bck_adopt_tradition_acceptance_tt = {
+	global = bck_adopt_tradition_acceptance_tt
+	global_not = bck_adopt_tradition_acceptance_tt
+	first = bck_adopt_tradition_acceptance_tt
+	first_not = bck_adopt_tradition_acceptance_tt
+}
+
+bck_adopt_tradition_has_available_tt = {
+	global = bck_adopt_tradition_has_available_tt
+	global_not = bck_adopt_tradition_has_available_tt
+	first = bck_adopt_tradition_has_available_tt
+	first_not = bck_adopt_tradition_has_available_tt
+}
+
+bck_establish_enclave_max_one_county_tt = {
+	global = bck_establish_enclave_max_one_county_tt
+	global_not = bck_establish_enclave_max_one_county_tt
+	first = bck_establish_enclave_max_one_county_tt
+	first_not = bck_establish_enclave_max_one_county_tt
+}
+
+bck_establish_enclave_foreign_culture_tt = {
+	global = bck_establish_enclave_foreign_culture_tt
+	global_not = bck_establish_enclave_foreign_culture_tt
+	first = bck_establish_enclave_foreign_culture_tt
+	first_not = bck_establish_enclave_foreign_culture_tt
+}
+
+bck_establish_enclave_not_capital_tt = {
+	global = bck_establish_enclave_not_capital_tt
+	global_not = bck_establish_enclave_not_capital_tt
+	first = bck_establish_enclave_not_capital_tt
+	first_not = bck_establish_enclave_not_capital_tt
+}
+
+bck_establish_enclave_acceptance_tt = {
+	global = bck_establish_enclave_acceptance_tt
+	global_not = bck_establish_enclave_acceptance_tt
+	first = bck_establish_enclave_acceptance_tt
+	first_not = bck_establish_enclave_acceptance_tt
+}

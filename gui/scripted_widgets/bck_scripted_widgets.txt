@@ -1,1 +1,2 @@
 ﻿gui/bck_abandon_tradition_window.gui = bck_abandon_tradition_window
+gui/bck_adopt_tradition_window.gui = bck_adopt_tradition_window

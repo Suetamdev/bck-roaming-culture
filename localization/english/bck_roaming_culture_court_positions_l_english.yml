@@ -1,0 +1,5 @@
+﻿l_english:
+ bck_keeper_of_ways_court_position:0 "Keeper of Ways"
+ bck_keeper_of_ways_court_position_desc:0 "A trusted chronicler and mediator of the camp, preserving our customs on the road while fostering mutual understanding with the peoples among whom we settle."
+ bck_keeper_of_ways_court_position_custom_desc:0 "Every year, increases [cultural_acceptance|E] between your [culture|E] and the [culture|E] where your camp or estate is located, scaling with the Keeper's [learning|E] and [diplomacy|E] aptitude (+1% to +5% per year)."
+ bck_keeper_of_ways_acceptance_desc:0 "Keeper of Ways"

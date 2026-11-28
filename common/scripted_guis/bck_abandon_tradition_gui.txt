@@ -22,7 +22,7 @@ bck_select_abandon_tradition = {
         has_variable = bck_selected_abandon_tradition
         prestige >= major_prestige_value
         culture = {
-            any_culture_tradition = { count >= 2 }
+            any_tradition = { count >= 2 }
         }
     }
 

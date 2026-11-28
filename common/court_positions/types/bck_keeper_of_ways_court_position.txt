@@ -1,0 +1,133 @@
+﻿bck_keeper_of_ways_court_position = {
+    skill = learning
+    max_available_positions = 1
+
+    court_position_asset = {
+		animation = personality_compassionate
+		background = "gfx/interface/illustrations/event_scenes/fp3_docks.dds"
+	}
+
+    opinion = {
+        value = 10
+    }
+
+    # Aptitude breakpoints: terrible < 30, poor 30-39, average 40-49, good 50-69, excellent >= 70
+    # Corresponds to L+D tiers: <15 / 15-19 / 20-24 / 25-34 / 35+
+    aptitude_level_breakpoints = { 30 40 50 70 }
+
+    aptitude = {
+        value = 0
+        add = {
+            value = learning
+            multiply = 2
+        }
+        add = {
+            value = diplomacy
+            multiply = 2
+        }
+    }
+
+    modifier = {
+        monthly_prestige = 0.1
+        monthly_learning_lifestyle_xp_gain_mult = 0.15
+        different_culture_opinion = 15
+    }
+
+    scaling_employer_modifiers = {
+        terrible = {
+            monthly_prestige = 0.05
+        }
+        poor = {
+            monthly_prestige = 0.1
+        }
+        average = {
+            monthly_prestige = 0.15
+        }
+        good = {
+            monthly_prestige = 0.2
+        }
+        excellent = {
+            monthly_prestige = 0.25
+        }
+    }
+
+    custom_employer_modifier_description = bck_keeper_of_ways_court_position_custom_desc
+
+    is_shown = {
+        OR = {
+            has_government = landless_adventurer_government
+            has_government = merchant_government
+        }
+        culture = {
+            has_cultural_tradition = bck_tradition_errant_ways
+        }
+    }
+
+    valid_position = {
+        OR = {
+            has_government = landless_adventurer_government
+            has_government = merchant_government
+        }
+        culture = {
+            has_cultural_tradition = bck_tradition_errant_ways
+        }
+    }
+
+    valid_character = {
+        scope:employee = {
+            is_adult = yes
+            is_imprisoned = no
+        }
+    }
+
+    revoke_cost = { # root is the liege, no other scopes are passed here!
+		prestige =  {
+			value = major_court_position_prestige_revoke_cost
+			if = {
+				limit = { free_court_position_revoke_trigger = { POS = cultural_emissary } }
+				multiply = 0
+			}
+			#Lowering for LAAMPS, to match Camp Officer revoke cost
+			if = {
+				limit = {
+					exists = this
+					government_has_flag = government_is_landless_adventurer
+				}
+				value = minor_court_position_prestige_revoke_cost
+			}
+		}
+	}
+
+	salary = {
+		gold = {
+			value = 0
+			if = {
+				limit = {
+					scope:liege = {
+						has_treasury = no
+					}
+				}
+				add = cultural_emissary_total_salary_value
+			}
+		}
+		treasury = {
+			value = 0
+			if = {
+				limit = {
+					scope:liege = {
+						has_treasury = yes
+					}
+				}
+				add = cultural_emissary_total_salary_value
+			}
+		}
+		round = no
+	}
+
+	received_salary = {
+		gold = {
+			value = cultural_emissary_total_salary_value
+		}
+		round = no
+	}
+}

@@ -1,0 +1,75 @@
+﻿# Highlight a tradition row when clicked (does not adopt it yet)
+bck_highlight_adopt_tradition = {
+    scope = character
+
+    saved_scopes = {
+        selected_tradition
+    }
+
+    effect = {
+        set_variable = {
+            name = bck_selected_adopt_tradition
+            value = scope:selected_tradition
+        }
+    }
+}
+
+# Confirm button: adopts the highlighted tradition and deducts prestige
+bck_select_adopt_tradition = {
+    scope = character
+
+    is_valid = {
+        has_variable = bck_selected_adopt_tradition
+        prestige >= major_prestige_value
+        culture = {
+            free_tradition_slot > 0
+        }
+        exists = domicile
+        exists = domicile.domicile_location
+        NOT = { domicile.domicile_location.culture = culture }
+        culture = {
+            cultural_acceptance = {
+                target = root.domicile.domicile_location.culture
+                value > 20
+            }
+        }
+    }
+
+    effect = {
+        var:bck_selected_adopt_tradition = {
+            save_scope_as = tradition_to_adopt
+        }
+        if = {
+            limit = {
+                NOT = {
+                    culture = {
+                        any_tradition = {
+                            this = scope:tradition_to_adopt
+                        }
+                    }
+                }
+            }
+            add_prestige = {
+                value = major_prestige_value
+                multiply = -1.0
+            }
+            culture = {
+                add_culture_tradition = scope:tradition_to_adopt
+            }
+        }
+        remove_variable = bck_selected_adopt_tradition
+        clear_variable_list = bck_adoptable_tradition_list
+        remove_variable = bck_adopt_tradition_window_open
+    }
+}
+
+# Cancel / Close button: clears selection and closes the window
+bck_close_adopt_tradition_window = {
+    scope = character
+
+    effect = {
+        remove_variable = bck_selected_adopt_tradition
+        clear_variable_list = bck_adoptable_tradition_list
+        remove_variable = bck_adopt_tradition_window_open
+    }
+}

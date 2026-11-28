@@ -25,3 +25,23 @@
  bck_abandon_tradition_is_roaming_culture_tt:0 "Your [culture|E] is an active roaming culture."
  bck_abandon_tradition_cancel_btn:0 "Cancel"
  bck_abandon_tradition_confirm_btn:0 "Abandon Tradition"
+
+ # Adopt a Local Tradition
+ bck_adopt_tradition:0 "Adopt a Local Tradition"
+ bck_adopt_tradition_desc:0 "Living beside welcoming peoples leaves its mark on our camp. Draw inspiration from the customs of the land where we are encamped and make one of their traditions our own."
+ bck_adopt_tradition_tooltip:0 "Your [culture|E] adopts a [tradition|E] from the local [culture|E] where your camp is located."
+ bck_adopt_tradition_no_free_slot_tt:0 "Your [culture|E] must have at least one open [tradition|E] slot."
+ bck_adopt_tradition_foreign_culture_tt:0 "Your camp must be located in a county of a different [culture|E]."
+ bck_adopt_tradition_acceptance_tt:0 "Your [culture|E] must have more than 20% [cultural_acceptance|E] with the local [culture|E]."
+ bck_adopt_tradition_has_available_tt:0 "The local [culture|E] has at least one [tradition|E] that your [culture|E] does not already possess."
+ bck_adopt_tradition_cancel_btn:0 "Cancel"
+ bck_adopt_tradition_confirm_btn:0 "Adopt Tradition"
+
+ # Settle an Errant Enclave
+ bck_establish_enclave:0 "Settle a Cultural Enclave"
+ bck_establish_enclave_desc:0 "Our followers have won deep trust among the local populace. Establish a lasting foothold here, turning the county where our camp stands into the sole homeland of our roaming culture."
+ bck_establish_enclave_tooltip:0 "The [county|E] where your camp is located, its [holder|E], and their living children convert to your [culture|E]."
+ bck_establish_enclave_max_one_county_tt:0 "An active roaming [culture|E] may hold at most one [county|E] in the world (and currently holds none)."
+ bck_establish_enclave_foreign_culture_tt:0 "Your camp must be located in a [county|E] of a different [culture|E]."
+ bck_establish_enclave_not_capital_tt:0 "The [county|E] where your camp is located cannot be the [capital|E] of a [duchy|E]-tier or higher ruler."
+ bck_establish_enclave_acceptance_tt:0 "Your [culture|E] must have more than 50% [cultural_acceptance|E] with the local [culture|E]."

@@ -1,0 +1,47 @@
+﻿yearly_playable_pulse = {
+    on_actions = {
+        bck_keeper_of_ways_yearly_pulse
+    }
+}
+
+bck_keeper_of_ways_yearly_pulse = {
+    trigger = {
+        OR = {
+            has_government = landless_adventurer_government
+            has_government = merchant_government
+        }
+        culture = {
+            has_cultural_tradition = bck_tradition_errant_ways
+        }
+        employs_court_position = bck_keeper_of_ways_court_position
+        exists = domicile
+        exists = domicile.domicile_location
+        NOT = { domicile.domicile_location.culture = culture }
+        culture = {
+            cultural_acceptance = {
+                target = root.domicile.domicile_location.culture
+                value < 100
+            }
+        }
+    }
+
+    effect = {
+        domicile.domicile_location.culture = {
+            save_scope_as = bck_local_culture
+        }
+        random_court_position_holder = {
+            type = bck_keeper_of_ways_court_position
+            save_scope_as = bck_keeper
+        }
+        if = {
+            limit = { exists = scope:bck_keeper }
+            culture = {
+                change_cultural_acceptance = {
+                    target = scope:bck_local_culture
+                    value = bck_keeper_of_ways_yearly_acceptance_value
+                    desc = bck_keeper_of_ways_acceptance_desc
+                }
+            }
+        }
+    }
+}
