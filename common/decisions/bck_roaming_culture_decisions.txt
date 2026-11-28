@@ -1,5 +1,6 @@
 ﻿bck_guide_culture_decision = {
     ai_check_interval = 0
+    cooldown = { years = 3 }
 
     picture = {
         reference = "gfx/interface/illustrations/decisions/decision_misc.dds"
